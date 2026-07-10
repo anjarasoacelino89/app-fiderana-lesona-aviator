@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>FIDERANA BET XS - Premium 2026</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS RESET & CORE VARIABLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Poppins', sans-serif;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background-color: #4a0000;
+            color: #ffffff;
+        }
+
+        /* PREMIUM THEMES (2026 UI/UX) */
+        body.theme-gradient {
+            background: linear-gradient(135deg, #4a0000 0%, #002200 50%, #330000 100%);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+        }
+        body.theme-dark { background: #121212 !important; color: #ffffff !important; }
+        body.theme-light { background: #f5f5f5 !important; color: #121212 !important; }
+        body.theme-aviator { background: linear-gradient(rgba(139,0,0,0.85), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?q=80&w=600') center/cover !important; color: #ffffff !important;}
+        body.theme-jetx { background: linear-gradient(rgba(204,153,0,0.85), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1474314881477-04c4aac40a0e?q=80&w=600') center/cover !important; color: #ffffff !important;}
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* APP SCREENS */
+        .screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: none; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 10; padding: 20px;
+            overflow-y: auto;
+        }
+        .active-screen { display: flex !important; }
+
+        /* SCREEN 1: SPLASH SCREEN (10 SECONDS TOTAL) */
+        #splash-screen { background: linear-gradient(135deg, #3a0000, #001a00); }
+        .letter-container { display: flex; gap: 10px; margin-bottom: 20px; }
+        .splash-letter {
+            font-size: 3.5rem; font-weight: 800; color: #ffffff;
+            text-shadow: 0px 0px 15px rgba(255, 182, 193, 0.6), 3px 3px 5px rgba(0,0,0,0.5);
+            opacity: 0; transform: scale(0.5);
+        }
+        .by-fiderana {
+            font-size: 0.65rem; letter-spacing: 3px; opacity: 0; color: #ffffff; margin-top: 10px;
+        }
+        .progress-container {
+            position: absolute; bottom: 40px; width: 80%; max-width: 400px;
+            height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden;
+        }
+        .progress-bar { width: 0%; height: 100%; background: #00ff00; border-radius: 10px; }
+
+        /* SCREEN 2: LOGIN SCREEN */
+        .login-card {
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 24px;
+            padding: 30px; width: 100%; max-width: 400px; text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .login-card h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 25px; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .input-group { width: 100%; margin-bottom: 20px; text-align: left; }
+        .input-group label { font-size: 0.85rem; opacity: 0.8; margin-bottom: 5px; display: block; }
+        .input-field {
+            width: 100%; padding: 15px; border-radius: 14px; border: 2px solid transparent;
+            font-size: 1rem; color: #fff; outline: none; transition: all 0.3s ease;
+        }
+        #phone-input { background-color: #002b5c; }
+        #email-input { background-color: #333333; }
+        .input-error { border-color: #ff3333 !important; box-shadow: 0 0 10px rgba(255,51,51,0.3); }
+        .error-msg { color: #ff5555; font-size: 0.8rem; margin-top: 5px; display: none; }
+        .btn-premium {
+            width: 100%; padding: 16px; border-radius: 14px; border: none; font-weight: 700; font-size: 1.1rem;
+            color: white; background: #00cc44; cursor: pointer; transition: all 0.3s cubic-bezier(0.1, 0.8, 0.3, 1);
+            box-shadow: 0 5px 15px rgba(0,204,68,0.3);
+        }
+        .btn-premium:hover { transform: translateY(-2px); background: #00ee55; }
+        .btn-premium:active { transform: translateY(1px); }
+        .btn-premium:disabled { background: #555555 !important; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* LOADING BLOCKER (4s na 5s) */
+        #loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9);
+            z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .spinner { width: 50px; height: 50px; border: 5px solid rgba(255,255,255,0.1); border-top-color: #00ff00; border-radius: 50%; animation: spin 1s infinite linear; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* SCREEN 3: HOME SCREEN & CORE LAYOUT */
+        #home-screen { display: none; align-items: stretch; justify-content: flex-start; padding-top: 80px; padding-bottom: 100px; }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 75px;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center; z-index: 50; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .header-title { font-weight: 800; font-size: 1.5rem; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+        .menu-trigger { position: absolute; right: 20px; font-size: 1.8rem; cursor: pointer; transition: transform 0.2s; }
+        .menu-trigger:active { transform: scale(0.9); }
+
+        /* MAIN CONTENT CONTAINERS */
+        .scrollable-content { width: 100%; max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .premium-card {
+            background: rgba(255,255,255,0.04); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .card-title { font-family: 'Montserrat', sans-serif; font-size: 1.2rem; margin-bottom: 15px; text-align: center; color: #ffd700; }
+        .card-body { font-family: 'Times New Roman', serif; text-align: justify; line-height: 1.7; font-size: 1.05rem; }
+
+        /* SESSION TIMERS */
+        .timer-badge { background: rgba(0,0,0,0.4); padding: 8px 15px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; border: 1px solid rgba(0,255,0,0.3); text-align: center; margin: 5px auto; width: max-content;}
+
+        /* DRAWER (THREE BAR MENU) */
+        .drawer-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index: 80; display:none; }
+        .drawer {
+            position: fixed; top: 0; right: -70%; width: 66.66%; height: 100%;
+            background: #181818; border-top-left-radius: 24px; border-bottom-left-radius: 24px;
+            z-index: 90; box-shadow: -10px 0 30px rgba(0,0,0,0.5); padding: 30px 20px;
+            display: flex; flex-direction: column; gap: 20px; transition: right 0.4s cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+        .drawer.open { right: 0; }
+        .drawer h3 { border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 10px; }
+        .drawer-item { padding: 12px 15px; background: rgba(255,255,255,0.03); border-radius: 12px; cursor: pointer; transition: background 0.2s; font-size: 0.95rem; }
+        .drawer-item:hover { background: rgba(255,255,255,0.08); }
+        .account-box { background: rgba(0,204,68,0.1); border: 1px solid rgba(0,204,68,0.3); border-radius: 12px; padding: 15px; font-size: 0.85rem; line-height: 1.5; }
+
+        /* ZONE STRUCTURES (A & C) */
+        .zone-bar {
+            width: 100%; padding: 18px; border-radius: 18px; margin-top: 10px; cursor: pointer;
+            display: flex; align-items: center; justify-content: space-between; transition: all 0.3s ease;
+        }
+        
+        /* ZONE A Specific */
+        .zone-a-bar { background: rgba(0, 50, 20, 0.6); border: 1px solid rgba(0, 255, 0, 0.2); backdrop-filter: blur(10px); }
+        /* ZONE C Specific */
+        .zone-c-bar { background: rgba(44, 10, 77, 0.75); border: 1px solid rgba(75, 0, 130, 0.4); backdrop-filter: blur(12px); border-radius: 28px; }
+
+        .zone-preview-icons { display: flex; gap: 15px; overflow-x: auto; max-width: 80%; scrollbar-width: none; }
+        .zone-preview-icons::-webkit-scrollbar { display: none; }
+        .white-icon { font-size: 0.8rem; font-weight: 700; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+        /* GRID ANIMATION CONTAINER */
+        .grid-expansion { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.1, 0.8, 0.3, 1); width: 100%; }
+        .grid-expansion.expanded { max-height: 600px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 15px 0; }
+        .grid-item {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
+            padding: 20px 10px; text-align: center; cursor: pointer; transition: all 0.2s ease;
+        }
+        .grid-item:active { transform: scale(0.95); }
+        .grid-item .large-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+        .grid-item span { font-size: 0.8rem; font-weight: 700; }
+
+        /* CODE AUTH MODAL FOR ZONE A */
+        .modal {
+            position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px); z-index: 120; display:none; align-items:center; justify-content:center; padding:20px;
+        }
+        .modal-content {
+            background: #222; border-radius: 24px; padding: 25px; width: 100%; max-width: 360px; text-align: center; border: 1px solid #444;
+        }
+        .zone-b-badge { background: #ff007f; color: white; padding: 6px 15px; border-radius: 20px; font-weight: 700; display: inline-block; margin-bottom: 15px; cursor: pointer; letter-spacing: 1px;}
+
+        /* LESSON LESSONS PAGES (FULL SCREEN MODE) */
+        .lesson-page {
+            position: fixed; top:0; left:0; width:100%; height:100%; background:#0a0a0a; z-index: 200;
+            display:none; flex-direction: column; padding: 20px; overflow-y: auto;
+        }
+        .lesson-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+        .search-bar { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #333; background: #1a1a1a; color: white; margin-bottom: 15px; outline: none;}
+        .collapsible-card { background: #002b11; border-radius: 16px; margin-bottom: 12px; overflow: hidden; border: 1px solid rgba(0,255,0,0.1); }
+        .collapsible-header { padding: 18px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: #ffd700; display: flex; justify-content: space-between; align-items: center; }
+        .collapsible-body { padding: 0 18px 18px 18px; display: none; font-family: 'Times New Roman', serif; font-size: 1.05rem; line-height: 1.75; color: #f8f9fa; text-align: justify; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;}
+        
+        /* CODES AND HISTORIQUE SPECIAL STYLE */
+        .history-box { background: #111; border-radius: 12px; padding: 12px; margin: 10px 0; font-family: monospace; font-size: 0.9rem; line-height: 1.4; word-break: break-all; text-align: left; max-height: 80px; overflow-y: auto;}
+        .val-manga { color: #3388ff; font-weight: bold; }
+        .val-violet { color: #bb33ff; font-weight: bold; }
+        .val-rose { color: #ff3399; font-weight: bold; }
+        .val-vert { color: #00ff66; font-weight: bold; }
+
+        .btn-bottom-back { background: rgba(255,255,255,0.1); padding: 12px 25px; border-radius: 30px; font-weight: bold; width: max-content; margin: 20px auto cubic-bezier(0.1, 0.8, 0.3, 1); cursor: pointer; text-align: center; font-size: 0.9rem; }
+        .btn-bottom-back:active { transform: scale(0.95); }
+
+        /* THEME COULEURS DYNAMIC MODIFICATIONS VIA BASIC TEXT/BORDER STYLE OVERRIDES */
+        .theme-light .premium-card { background: white !important; color: #121212 !important; border-color: #ddd; }
+        .theme-light .card-title { color: #8b0000 !important; }
+        .theme-light .card-body { color: #222 !important; }
+        .theme-light header { background: #ffffff !important; border-bottom-color: #ccc; }
+        .theme-light .header-title { color: #121212 !important; }
+    </style>
+</head>
+<body class="theme-gradient">
+
+    <!-- AUDIO ELEMENTS -->
+    <audio id="snd-success" src="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg"></audio>
+    <audio id="snd-error" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+    <!-- SYSTEM LOADING OVERLAY -->
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <h3 id="loading-text" style="margin-top: 20px; font-size: 1rem; letter-spacing: 1px;">LOADING SYSTEM...</h3>
+    </div>
+
+    <!-- 1. SPLASH SCREEN -->
+    <div id="splash-screen" class="screen active-screen">
+        <div class="letter-container">
+            <span class="splash-letter">A</span>
+            <span class="splash-letter">V</span>
+            <span class="splash-letter">I</span>
+            <span class="splash-letter">A</span>
+            <span class="splash-letter">T</span>
+            <span class="splash-letter">O</span>
+            <span class="splash-letter">R</span>
+        </div>
+        <div class="by-fiderana">BY FIDERANA</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="splash-bar"></div>
+        </div>
+    </div>
+
+    <!-- 2. LOGIN SCREEN -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <h2>LOGIN APP</h2>
+            <div class="input-group">
+                <label>NUMERO YAS </label>
+                <input type="tel" id="phone-input" class="input-field" placeholder="34../38.." maxlength="9">
+                <div class="error-msg" id="phone-error">LAHARANA DISO</div>
+            </div>
+            <div class="input-group">
+                <label>Adiresy E-mail</label>
+                <input type="email" id="email-input" class="input-field" placeholder="...@gmail.com">
+                <div class="error-msg" id="email-error">Adiresy Gmail ihany no ekena.</div>
+            </div>
+            <button id="login-btn" class="btn-premium" disabled>OUVRIR</button>
+        </div>
+    </div>
+
+    <!-- 3. MAIN DASHBOARD / HOME SCREEN -->
+    <div id="home-screen" class="screen">
+        <header>
+            <div class="header-title">FIDERANA BET XS</div>
+            <div class="menu-trigger" onclick="toggleDrawer(true)">☰</div>
+        </header>
+
+        <div class="scrollable-content">
+            <!-- Session validity Counter -->
+            <div class="timer-badge" id="session-timer-badge">FOTOANA SISA: 24:00:00</div>
+
+            <!-- Welcome Message Card -->
+            <div class="premium-card">
+                <div class="card-title">VAKIO ALOHA👇</div>
+                <div class="card-body">
+                    🚀 Ny fahombiazana dia tsy miankina amin'ny fahatanterahana 100% ❌. Ny lesona 📘 zaraina aminao dia afaka manampy anao hahatratra ny tanjonao 🎯, saingy ny 80% ihany no avy amin'ny fampianarana 💡. Ny 20–30% kosa dia miankina amin'ny ezaka 💪, ny faharetana 🔥 ary ny fisainanao 🧠. Mianara 📖, ampiharo ✅, ary aza kivy ❤️—izay no mitondra ho amin'ny fahombiazana 🏆.
+                </div>
+            </div>
+
+            <!-- ZONE A LAYER -->
+            <div class="timer-badge" id="zone-a-lock-timer" style="display:none; border-color:#ff3399;">ORA VIP SISA: 06:00:00</div>
+            <div class="zone-bar zone-a-bar" onclick="handleZoneAClick()">
+                <div class="zone-preview-icons">
+                    <span class="white-icon"></span>
+                    <span class="white-icon">➌</span>
+                    <span class="white-icon">❺</span>
+                    <span class="white-icon">👑</span>
+                </div>
+                <span style="font-size:0.8rem; font-weight:700;">LESONA</span>
+            </div>
+
+            <!-- Expansion element for Grid 4 Zone A -->
+            <div class="grid-expansion" id="zone-a-grid-wrapper">
+                <div class="grid-4">
+                    <div class="grid-item" onclick="openLessonPage('zone1')"><span class="large-icon">🛡️</span><span>DINIKA RAFALE BLEU </span></div>
+                    <div class="grid-item" onclick="openLessonPage('zone2')"><span class="large-icon">📈</span><span>HAKA X3+</span></div>
+                    <div class="grid-item" onclick="openLessonPage('zone3')"><span class="large-icon">🔥</span><span>TEHAKA X5+</span></div>
+                    <div class="grid-item" onclick="openLessonPage('zone4')"><span class="large-icon">💎</span><span>HIKENDRY ULTRA + DE 10X</span></div>
+                </div>
+            </div>
+
+            <!-- ZONE C LAYER -->
+            <div class="zone-bar zone-c-bar" onclick="toggleZoneCGrid()">
+                <div class="zone-preview-icons">
+                    <span class="white-icon">🌈</span>
+                    <span class="white-icon">Jet X</span>
+                    <span class="white-icon">CosmoX</span>
+                    <span class="white-icon"> 🕦</span>
+                </div>
+                <span style="font-size:0.8rem; font-weight:700;">TOROHEVITRA</span>
+            </div>
+
+            <!-- Expansion element for Grid 4 Zone C -->
+            <div class="grid-expansion" id="zone-c-grid-wrapper">
+                <div class="grid-4">
+                    <div class="grid-item" onclick="openLessonPage('zoneC1')"><span class="large-icon">⏱️</span><span>TIMING AVIATOR</span></div>
+                    <div class="grid-item" onclick="openLessonPage('zoneC2')"><span class="large-icon">🚀</span><span>Jet X</span></div>
+                    <div class="grid-item" onclick="openLessonPage('zoneC3')"><span class="large-icon">🌌</span><span>CosmoX</span></div>
+                    <div class="grid-item" onclick="openLessonPage('zoneC4')"><span class="large-icon">📊</span><span>Code Couleur</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DRAWER / MENU SIDE OVERLAY -->
+    <div class="drawer-overlay" id="menu-overlay" onclick="toggleDrawer(false)"></div>
+    <div class="drawer" id="menu-drawer">
+        <h3>FISEHONY & THÈME</h3>
+        <div class="drawer-item" onclick="setTheme('dark')">Sombre</div>
+        <div class="drawer-item" onclick="setTheme('light')">Clair</div>
+        <div class="drawer-item" onclick="setTheme('aviator')">AVIATOR</div>
+        <div class="drawer-item" onclick="setTheme('jetx')">Jet X</div>
+
+        <h3>KAONTY</h3>
+        <div class="account-box" id="account-info-box">
+            Laharana: --<br>
+            Gmail: --<br>
+            ID: --
+        </div>
+
+        <h3>INFO & REBOOT</h3>
+        <div style="font-size:0.75rem; opacity:0.6; padding: 5px;">
+            App Version: 4.2.0 (2026 Edition)<br>
+            Build Version: 2026.07.A9<br>
+            <span id="app-clock">Ora APP: --:--:--</span>
+        </div>
+        <div class="drawer-item" style="background:rgba(255,0,0,0.15); color:#ff5555; font-weight:700; text-align:center;" onclick="triggerAppReset()">Réinitialisation</div>
+    </div>
+
+    <!-- ZONE A KAODY LOCK MODAL -->
+    <div class="modal" id="zone-a-modal">
+        <div class="modal-content">
+            <h3 style="margin-bottom:15px;">Ampidiro ny Kaody</h3>
+            <p style="font-size:0.8rem; opacity:0.7; margin-bottom:10px;">Tsindrio ity marika mavokely ity handefasana fangatahana kaody any amin'i FIDERANA:</p>
+            
+            <div class="zone-b-badge" id="zone-b-badge-btn" onclick="openZoneBChoices()">-----</div>
+            
+            <input type="text" id="zone-a-code-input" class="input-field" placeholder="Kaody fidirana" style="background:#111; text-align:center; margin-bottom:15px; border:1px solid #444;">
+            <div class="error-msg" id="zone-a-error-msg" style="margin-bottom:10px;">Diso ny kaody nampidirina.</div>
+            
+            <button class="btn-premium" onclick="verifyZoneACode()">HIDITRA</button>
+            <div class="btn-bottom-back" style="margin-top:15px; margin-bottom:0;" onclick="closeZoneAModal()">HIALA</div>
+        </div>
+    </div>
+
+    <!-- DYNAMIC PEJY LESONA INJECTION WRAPPER -->
+    <div id="lesson-page-container" class="lesson-page">
+        <!-- Content gets dynamic generation depending on targeted zone -->
+    </div>
+
+
+    <!-- JAVASCRIPT SYSTEM ENGINE -->
+    <script>
+        // GLOBALS STATE MANAGEMENT
+        let currentSession = null;
+        let zoneALockState = null;
+        let randomSignsPool = ['ttycy','tree','vcwx','ghhn','yugh','gffd','hdjdhv','oplljg','ttycgh','hdhdghh','vdbb','gfdjk','vbjbv','dhdpph','dvdv','cvhytrr','vbvcc','dhdxh','dvdjb','hgmmp','dxxcf','vccxx','wxcc','treuyy','fhvcc','hggffdd','vdbxd','gffss','gffdy','vvccwxxv','llkkiu','poiuy','azgd','gdfjk','dvdj','yutgbv','hdffb','vgcce','vwxccd','pmlki','hgppmr','pirty','pouyje','juyhho','ytrre','hgdfuu','ertixjdjd','sosksj','ytpoo','ytrru','oiuyp','sjsjsbsb','uippo','yttrr','tejeh','sjsvshbsv'];
+        let activeBadgeSign = "";
+        let adminTimer30s = null;
+
+        // SECURE STORAGE ENCRYPTION SIMULATION FOR 2026 PRINCIPLES
+        const SecureStorage = {
+            set(key, val) { localStorage.setItem(btoa(key), btoa(JSON.stringify(val))); },
+            get(key) {
+                let item = localStorage.getItem(btoa(key));
+                if(!item) return null;
+                try { return JSON.parse(atob(item)); } catch(e) { return null; }
+            },
+            clear() { localStorage.clear(); }
+        };
+
+        // NETWORK SECURITY CHECK
+        function checkNetworkStatus() {
+            if (!navigator.onLine) {
+                document.body.innerHTML = `<div style="padding:40px; text-align:center; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#4a0000; color:#fff;">
+                    <h2>Miala tsiny, mila aterineto ianao vao afaka mampiasa ity pejy ity. Alefaso azafady ny data-nao.</h2>
+                </div>`;
+                return false;
+            }
+            return true;
+        }
+
+        // INITIALIZATION
+        window.addEventListener('DOMContentLoaded', () => {
+            if(!checkNetworkStatus()) return;
+            startSplashScreenAnimation();
+            initRealTimeClock();
+        });
+
+        // 1. SPLASH SCREEN LIFECYCLE (Stays exactly 10s total)
+        function startSplashScreenAnimation() {
+            let letters = document.querySelectorAll('.splash-letter');
+            let totalDuration = 10000;
+            let bar = document.getElementById('splash-bar');
+
+            // Sequential revealing animation loop
+            letters.forEach((l, idx) => {
+                setTimeout(() => {
+                    l.style.transition = "all 0.4s ease";
+                    l.style.opacity = "1";
+                    l.style.transform = "scale(1.2)";
+                    setTimeout(() => { l.style.transform = "scale(1)"; }, 400);
+                }, idx * 400);
+
+                setTimeout(() => {
+                    l.style.opacity = "0";
+                }, 3500 + (idx * 150));
+            });
+
+            // Final union assembly
+            setTimeout(() => {
+                letters.forEach(l => {
+                    l.style.transition = "all 0.8s cubic-bezier(0.1, 0.8, 0.3, 1)";
+                    l.style.opacity = "1";
+                    l.style.transform = "scale(1.1)";
+                });
+                document.querySelector('.by-fiderana').style.opacity = "1";
+                document.querySelector('.by-fiderana').style.transition = "opacity 1s ease";
+            }, 6800);
+
+            // Linear Progress tracking progress bar
+            let start = null;
+            function step(timestamp) {
+                if (!start) start = timestamp;
+                let progress = timestamp - start;
+                let pct = Math.min((progress / totalDuration) * 100, 100);
+                bar.style.width = pct + "%";
+                if (progress < totalDuration) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    terminateSplashScreen();
+                }
+            }
+            window.requestAnimationFrame(step);
+        }
+
+        function terminateSplashScreen() {
+            document.getElementById('splash-screen').classList.remove('active-screen');
+            evaluateSessionRouting();
+        }
+
+        // SESSION ROUTING CHECK
+        function evaluateSessionRouting() {
+            let saved = SecureStorage.get('user_session');
+            if(saved) {
+                let now = new Date().getTime();
+                if(now - saved.loginTime < 24 * 60 * 60 * 1000) {
+                    currentSession = saved;
+                    enterDashboardDirectly();
+                    return;
+                }
+            }
+            // Prompt Login
+            document.getElementById('login-screen').classList.add('active-screen');
+            initLoginListeners();
+        }
+
+        // LOGIN PAGE SYSTEM CORE
+        function initLoginListeners() {
+            let phone = document.getElementById('phone-input');
+            let email = document.getElementById('email-input');
+            let btn = document.getElementById('login-btn');
+
+            function validateInputs() {
+                let pVal = phone.value.replace(/\s+/g, '');
+                phone.value = pVal; // Force strip spaces instantly
+                let eVal = email.value.trim();
+
+                let phoneValid = /^(34|38)\d{7}$/.test(pVal);
+                let emailValid = /^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(eVal);
+
+                // Phone Real-time indicators
+                if(pVal.length === 9 && !phoneValid) {
+                    document.getElementById('phone-error').style.display = 'block';
+                    phone.classList.add('input-error');
+                } else if(phoneValid || pVal.length === 0) {
+                    document.getElementById('phone-error').style.display = 'none';
+                    phone.classList.remove('input-error');
+                }
+
+                // Email Real-time indicators
+                if(eVal.length > 5 && !eVal.endsWith('@gmail.com') && !/@gmail\.com$/.test(eVal)) {
+                    if(!eVal.includes('@') || eVal.split('@')[1].length > 8) {
+                        document.getElementById('email-error').style.display = 'block';
+                        email.classList.add('input-error');
+                    }
+                } else if(emailValid || eVal.length === 0) {
+                    document.getElementById('email-error').style.display = 'none';
+                    email.classList.remove('input-error');
+                }
+
+                btn.disabled = !(phoneValid && emailValid);
+            }
+
+            phone.addEventListener('input', validateInputs);
+            email.addEventListener('input', validateInputs);
+
+            btn.addEventListener('click', () => {
+                let pVal = phone.value.replace(/\s+/g, '');
+                let eVal = email.value.trim();
+                
+                // Save Session Parameters securely
+                currentSession = {
+                    phone: pVal,
+                    email: eVal,
+                    loginTime: new Date().getTime()
+                };
+                SecureStorage.set('user_session', currentSession);
+                
+                triggerOverlayLoading(4000, "LOADING SYSTEM...", () => {
+                    document.getElementById('login-screen').classList.remove('active-screen');
+                    enterDashboardDirectly();
+                });
+            });
+        }
+
+        function triggerOverlayLoading(ms, txt, callback) {
+            let overlay = document.getElementById('loading-overlay');
+            document.getElementById('loading-text').innerText = txt;
+            overlay.style.display = 'flex';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                if(callback) callback();
+            }, ms);
+        }
+
+        // APP MAIN DASHBOARD SETUP
+        function enterDashboardDirectly() {
+            document.getElementById('home-screen').classList.add('active-screen');
+            playSound('snd-success');
+
+            // Render details inside menu Drawer
+            let innerId = currentSession.phone.slice(-4) * 2;
+            document.getElementById('account-info-box').innerHTML = `
+                <strong>Laharana:</strong> ${currentSession.phone}<br>
+                <strong>Gmail:</strong> ${currentSession.email}<br>
+                <strong>ID Kaonty:</strong> ${innerId}
+            `;
+
+            // Init countdowns loops
+            setInterval(updateSessionTimers, 1000);
+            updateSessionTimers();
+        }
+
+        function updateSessionTimers() {
+            if(!currentSession) return;
+            let now = new Date().getTime();
+            
+            // 24h Global Login Session
+            let elapsed = now - currentSession.loginTime;
+            let left = (24 * 60 * 60 * 1000) - elapsed;
+            if(left <= 0) {
+                SecureStorage.clear();
+                window.location.reload();
+                return;
+            }
+            document.getElementById('session-timer-badge').innerText = "Session Sisa: " + formatMsToClock(left);
+
+            // 6h Zone A Auth Lock timer
+            let zoneAAuth = SecureStorage.get('zone_a_auth');
+            if(zoneAAuth) {
+                let zElapsed = now - zoneAAuth.time;
+                let zLeft = (6 * 60 * 60 * 1000) - zElapsed;
+                if(zLeft > 0) {
+                    document.getElementById('zone-a-lock-timer').style.display = 'block';
+                    document.getElementById('zone-a-lock-timer').innerText = "ORA VIP SISA: " + formatMsToClock(zLeft);
+                    document.querySelector('.zone-a-bar span').innerText = " 🕦";
+                } else {
+                    SecureStorage.clear('zone_a_auth');
+                    document.getElementById('zone-a-lock-timer').style.display = 'none';
+                    document.querySelector('.zone-a-bar span').innerText = " 🕦";
+                    document.getElementById('zone-a-grid-wrapper').classList.remove('expanded');
+                }
+            } else {
+                if(!adminTimer30s) {
+                    document.getElementById('zone-a-lock-timer').style.display = 'none';
+                    document.querySelector('.zone-a-bar span').innerText = " 🕦";
+                }
+            }
+        }
+
+        function formatMsToClock(ms) {
+            let s = Math.floor(ms / 1000);
+            let h = Math.floor(s / 3600);
+            s %= 3600;
+            let m = Math.floor(s / 60);
+            s %= 60;
+            return `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        }
+
+        // DRAWER CONTROLS
+        function toggleDrawer(open) {
+            let d = document.getElementById('menu-drawer');
+            let o = document.getElementById('menu-overlay');
+            if(open) {
+                o.style.display = 'block';
+                setTimeout(() => d.classList.add('open'), 10);
+            } else {
+                d.classList.remove('open');
+                setTimeout(() => o.style.display = 'none', 400);
+            }
+        }
+
+        function setTheme(theme) {
+            document.body.className = ""; // clear
+            if(theme === 'dark') document.body.classList.add('theme-dark');
+            if(theme === 'light') document.body.classList.add('theme-light');
+            if(theme === 'aviator') document.body.classList.add('theme-aviator');
+            if(theme === 'jetx') document.body.classList.add('theme-jetx');
+            toggleDrawer(false);
+        }
+
+        function initRealTimeClock() {
+            setInterval(() => {
+                let d = new Date();
+                document.getElementById('app-clock').innerText = "Ora fitaovana: " + d.toTimeString().split(' ')[0];
+            }, 1000);
+        }
+
+        function triggerAppReset() {
+            toggleDrawer(false);
+            triggerOverlayLoading(5000, "RENITIALISATION...", () => {
+                SecureStorage.clear();
+                window.location.reload();
+            });
+        }
+
+        // ZONE ACCESS HANDLERS
+        function handleZoneAClick() {
+            let now = new Date().getTime();
+            let auth = SecureStorage.get('zone_a_auth');
+            
+            if(auth && (now - auth.time < 6 * 60 * 60 * 1000)) {
+                // Already authorized
+                document.getElementById('zone-a-grid-wrapper').classList.toggle('expanded');
+            } else if(adminTimer30s) {
+                document.getElementById('zone-a-grid-wrapper').classList.toggle('expanded');
+            } else {
+                openZoneAModal();
+            }
+        }
+
+        function toggleZoneCGrid() {
+            document.getElementById('zone-c-grid-wrapper').classList.toggle('expanded');
+        }
+
+        // LOCK CONFIGURATION & MODALS FOR ZONE A
+        function openZoneAModal() {
+            activeBadgeSign = randomSignsPool[Math.floor(Math.random() * randomSignsPool.length)];
+            document.getElementById('zone-b-badge-btn').innerText = activeBadgeSign;
+            document.getElementById('zone-a-code-input').value = "";
+            document.getElementById('zone-a-error-msg').style.display = "none";
+            document.getElementById('zone-a-modal').style.display = "flex";
+        }
+
+        function closeZoneAModal() {
+            document.getElementById('zone-a-modal').style.display = "none";
+        }
+
+        function openZoneBChoices() {
+            let msg = `Salama tompoko , MRK  [${activeBadgeSign}] MY numéro [${currentSession.phone}]. Mangataka code aho 🙏`;
+            let choice = confirm("Fidio ny fomba handefasana azy:\n\n[OK] handefasana amin'ny WhatsApp\n[Anuler] handefasana amin'ny SMS");
+            if(choice) {
+                window.open(`https://wa.me/261342777505?text=${encodeURIComponent(msg)}`, '_blank');
+            } else {
+                window.open(`sms:+261342777505?body=${encodeURIComponent(msg)}`, '_blank');
+            }
+        }
+
+        // DYNAMIC ALGORITHM MULTIPLIER VERIFICATION
+        function getExpectedMultiplier(sign) {
+            if(['ttycy','tree','vcwx','ghhn'].includes(sign)) return 2;
+            if(['yugh','gffd','hdjdhv','oplljg'].includes(sign)) return 3;
+            if(['ttycgh','hdhdghh','vdbb','gfdjk'].includes(sign)) return 4;
+            if(['vbjbv','dhdpph','dvdv','cvhytrr'].includes(sign)) return 5;
+            if(['vbvcc','dhdxh','dvdjb','hgmmp'].includes(sign)) return 6;
+            if(['dxxcf','vccxx','wxcc','treuyy'].includes(sign)) return 7;
+            if(['fhvcc','hggffdd','vdbxd','gffss'].includes(sign)) return 8;
+            if(['gffdy','vvccwxxv','llkkiu','poiuy'].includes(sign)) return 9;
+            if(['azgd','gdfjk','dvdj','yutgbv'].includes(sign)) return 10;
+            if(['hdffb','vgcce','vwxccd','pmlki'].includes(sign)) return 11;
+            if(['hgppmr','pirty','pouyje','juyhho'].includes(sign)) return 12;
+            if(['ytrre','hgdfuu','ertixjdjd','sosksj'].includes(sign)) return 13;
+            if(['ytpoo','ytrru','oiuyp','sjsjsbsb'].includes(sign)) return 14;
+            if(['uippo','yttrr','tejeh','sjsvshbsv'].includes(sign)) return 15;
+            return 1;
+        }
+
+        function verifyZoneACode() {
+            let input = document.getElementById('zone-a-code-input').value.trim();
+            let last4 = currentSession.phone.slice(-4);
+            let factor = getExpectedMultiplier(activeBadgeSign);
+            let mathematicalExpected = (parseInt(last4) * factor).toString();
+
+            // FIXED STANDALONE STATIC CODES RECOGNITION AS ORDERED
+            let absolutePool = ["3324","3345","3346","3300","4566","5656","1212","2121","3547","3458","3309","1252","4562","5632"];
+            
+            let unlocked = false;
+
+            if (input === mathematicalExpected || absolutePool.includes(input)) {
+                // 6 Hour standard registration token granted
+                SecureStorage.set('zone_a_auth', { time: new Date().getTime() });
+                unlocked = true;
+            } else if (input === "2259") {
+                // Admin 2259 Bypass rule: Permanent bypass logic
+                SecureStorage.set('zone_a_auth', { time: new Date().getTime() });
+                unlocked = true;
+            } else if (input === "2004") {
+                // Admin 2004 Bypass rule: Session volatile bypass. Triggered manually inside runtime state.
+                adminTimer30s = "PERMANENT_UNTIL_BACK"; // handled inside back button routines
+                unlocked = true;
+            } else if (input === "0000#") {
+                // Admin 0000# Bypass rule: 30 Seconds Auto Reverse
+                adminTimer30s = setTimeout(() => {
+                    adminTimer30s = null;
+                    document.getElementById('zone-a-grid-wrapper').classList.remove('expanded');
+                    closeLessonPage();
+                    updateSessionTimers();
+                }, 30000);
+                
+                // Visual dynamic notification setup for admin
+                document.getElementById('zone-a-lock-timer').style.display = 'block';
+                document.getElementById('zone-a-lock-timer').innerText = "Admin Expire: 30s";
+                unlocked = true;
+            }
+
+            if(unlocked) {
+                playSound('snd-success');
+                closeZoneAModal();
+                updateSessionTimers();
+                document.getElementById('zone-a-grid-wrapper').classList.add('expanded');
+            } else {
+                playSound('snd-error');
+                document.getElementById('zone-a-error-msg').style.display = "block";
+            }
+        }
+
+        // LESSON GENERATION DATA OBJECT DICTIONARY
+        const LessonsDatabase = {
+            zone1: {
+                title: "ZONE 1 - EVITER LE RAFALE",
+                items: [
+                    { t: "LESONA 1", c: "Fitsipika: Ireo multiplicateur toy ny 1.09x, 1.12x, 1.22x ary 1.29x dia heverina ho famantarana manga matetika. Tsara kokoa ny miandry hiseho multiplicateur mihoatra ny 2x vao manao mise.<br><br>Ohatra:<br>1.12x → 1.22x.<br>Miandrasa aloha hiseho violet (>2x)." },
+                    { t: "LESONA 2", c: "Fitsipika:<br>Rehefa misy tours manga 3 misesy (<2x) dia ajanony aloha ny mise ary miandrasa multiplicateur mihoatra ny 2x.<br><br>Ohatra:<br>1.2x → 1.4x → 1.1x." },
+                    { t: "LESONA 3", c: "Fitsipika:<br>Rehefa misy multiplicateur lehibe 50x na mihoatra dia miandrasa 7 minitra vao manohy." },
+                    { t: "LESONA 4", c: "Fitsipika:<br>Rehefa misy manga 5 misesy ary arahina +15x dia miandrasa violet 2x+ vao manohy." },
+                    { t: "LESONA 5", c: "Fitsipika:<br>Rehefa misy 10x+ indroa ao anatin'ny tours 5 dia ajanony ny mise mandritra ny tours 2 na 3." },
+                    { t: "LESONA 6", c: "Fitsipika:<br>Rehefa mivoaka ny .00 (3.00x, 5.00x...) dia matetika manga ny tour manaraka." },
+                    { t: "LESONA 7", c: "Fitsipika:<br>Rehefa mihoatra ny 10 ny fitambaran'ny violet roa misesy dia ahena ny mise." },
+                    { t: "LESONA 8", c: "Fitsipika:<br>Araho ny pattern manga → rose → manga → rose." },
+                    { t: "LESONA 9", c: "Fitsipika:<br>Rehefa avy nisy 30x+ dia miandrasa tours 5 vao manohy." },
+                    { t: "LESONA 10", c: "Fitsipika:<br>Écho Violet.<br><br>Rehefa nisy violet mihoatra ny 8x dia mety hisy violet mihoatra ny 3x ao anatin'ny tours 5." },
+                    { t: "LESONA 11", c: "Fitsipika:<br>Stratégie Sniper.<br><br>Diniho aloha ny tours 15 ka hatramin'ny 20 vao manao mise." }
+                ]
+            },
+            zone2: {
+                title: "ZONE 2 - GARANTIE 3X",
+                items: [
+                    { t: "LESONA 1 – Garantie x2", c: "Ny fitsipika: Rehefa misy multiplicateur 3 misesy mihena nefa samy mihoatra ny 1.5x, dia mety hisy rebond violet (2x+).<br><br>Ohatra: 3.5x → 2.8x → 1.9x. Multiplicateur 3 misesy mihena nefa samy mihoatra ny 1.5x. Midika izany fa mety hiseho ny rebond violet (2x+)." },
+                    { t: "LESONA 2 – Garantie x2", c: "Ny fitsipika: Rehefa mahazo tombony mihoatra ny x10, dia raiso hatrany ny x2 mandritra ny tours 3 manaraka.<br><br>Ohatra: Rehefa nahazo tombony ambony ianao dia aza maka risika be intsony. Maka x2 foana mandritra ny tours 3 manaraka, satria paikady mampitombo tsikelikely ny vola izany." },
+                    { t: "LESONA 3 – AUTO X3 GARANTIE 90%", c: "Ny fitsipika: Raha misy multiplicateur eo anelanelan'ny 2.70x sy 2.95x, dia miandrasa tour iray, avy eo Manao MISE ka kendreo ny x3.<br><br>Ohatra: 2.12x → 3.7x → 2.87x → 1.00x → 8.12x. Rehefa mivoaka ny 2.87x dia miandrasa tour iray vao Manao MISE ary maka x3 maivana." },
+                    { t: "LESONA 4 – Garantie x3+", c: "Ny fitsipika: Raha misy multiplicateur 3 misesy mitovy isa entier, dia matetika ny faha-4 no violet 3x+.<br><br>Ohatra: 2.xx → 2.xx → 2.xx (mitovy isa entier in-3). Ny manaraka dia mety ho violet 3x+." },
+                    { t: "LESONA 5 – Garantie x3+", c: "Ny fitsipika: Raha misy multiplicateur mitovy tanteraka indroa ao anatin'ny tours 5, dia mety hisy violet 3x+ manaraka.<br><br>Ohatra: 2.45x, avy eo 2.45x indray ao anatin'ny résultats 5. Ny manaraka dia mety ho violet 3x+." },
+                    { t: "LESONA 6 – Garantie x3+", c: "Ny fitsipika: Raha mitovy ny isa farany amin'ny multiplicateur 2 misesy, dia Manao MISE amin'ny tour manaraka ary kendreo ny cashout x3 na mihoatra.<br><br>Ohatra: 3.47x → 5.27x (mitovy ny isa farany, dia ny 7)." },
+                    { t: "LESONA 7 – Garantie x3+ na x4+", c: "Ny fitsipika: Rehefa mivoaka ny 1.00x (crash) dia miandrasa tour iray, avy eo Miser ka kendreo ny cashout x3 na x4.<br><br>Ohatra: 1.00x (crash), miandrasa tour iray na roa, avy eo Miser ary maka x3 na x4." },
+                    { t: "LESONA 8 – Garantie x4", c: "Ny fitsipika: Raha miseho ny pattern ZigZag (manga – violet – manga – violet) dia mety hihoatra ny 4x ny violet manaraka.<br><br>Ohatra: 1.3x → 4.2x → 1.1x → 5.8x. Ny violet manaraka dia mety hihoatra ny 4x." },
+                    { t: "LESONA 9 – Garantie VIOLET", c: "Ny fitsipika: Raha latsaky ny 0.15 ny elanelan'ny décimale amin'ny violet 2 misesy, dia andraso fa mety hisy violet 2 fanampiny.<br><br>Ohatra: 3.45x → 3.58x (elanelana = 0.13). Miandrasa violet 2 fanampiny vao Miser betsaka." },
+                    { t: "LESONA 10 – Garantie VIOLET", c: "Ny fitsipika: Raha misy multiplicateur 3 misesy mitovy dixième, dia midika izany fa mety hiseho tsy ho ela ny violet.<br><br>Ohatra: 1.3x → 2.3x → 4.3x (mitovy ny .3)." },
+                    { t: "LESONA 11 – Garantie VIOLET", c: "Ny fitsipika: Raha mitovy ny elanelana misy eo amin'ny multiplicateur 3 misesy, dia mety hisy violet lehibe manaraka.<br><br>Ohatra: 1.0x → 1.5x → 2.0x (mitovy ny elanelana)." },
+                    { t: "LESONA 12 – Garantie VIOLET", c: "Ny fitsipika: Raha palindrome ny multiplicateur (ohatra: 1.21x, 2.42x, 3.13x), dia tombanana ho 60% ny mety hisian'ny violet amin'ny tour manaraka.<br><br>Ohatra: 1.21x (palindrome)." }
+                ]
+            },
+            zone3: {
+                title: "ZONE 3 - GARANTIE 5X",
+                items: [
+                    { t: "LESONA 1 : Garantie x5+", c: "Rehefa misy tours manga 8–10 misesy, dia matetika miseho ny multiplicateur +5x manaraka amin'ny 80%-n'ny tranga.<br><br>Ohatra : 1.1x, 1.3x, 1.0x, 1.5x, 1.2x, 1.4x, 1.1x, 1.3x, 1.0x, 1.2x → tours manga 10 misesy. Ny tour manaraka dia matetika +5x." },
+                    { t: "LESONA 2 : Garantie x5+", c: "Raha misy multiplicateur 2 mitovy décimale, dia matetika mivoaka violet +5x manaraka amin'ny 70%-n'ny tranga.<br><br>Ohatra : 3.45x avy eo 7.45x → mitovy ny décimale (.45). Ny tour manaraka dia matetika violet +5x." },
+                    { t: "LESONA 3 : Garantie x8+", c: "Raha mitovy isa entier in-3 ao anatin'ny tours 10, dia matetika misy violet lehibe +8x hiseho tsy ho ela.<br><br>Ohatra : 3.xx, 3.xx, 3.xx ao anatin'ny valiny 10 → mitovy isa entier in-3. Famantarana fa hisy +8x lehibe." },
+                    { t: "LESONA 4 : Garantie x5+", c: "Raha misy crash 1.00x, arahin'ny manga latsaky ny 1.5x, dia matetika ny tour faha-3 no mipoaka violet +5x.<br><br>Ohatra : 1.00x → 1.3x → ny tour faha-3 dia matetika violet +5x." },
+                    { t: "LESONA 5 : Garantie x8", c: "Raha misy tours 3 ahitana décimale miakatra (.10, .30, .60), dia matetika misy fipoahana +8x amin'ny tour manaraka.<br><br>Ohatra : 3x (violet) → 1.2x (manga) → 5x (violet). Ny violet manaraka dia matetika mihoatra ny 8x." },
+                    { t: "LESONA 6 : Garantie x7+", c: "Raha misy crash 1.00x in-3 ao anatin'ny tours 10, dia antsoina hoe Lavaka Mainty izany. Matetika ny fiverenana dia +7x amin'ny tour faha-2." },
+                    { t: "LESONA 7 : Garantie x7+ (Probable)", c: "Fitsipiky ny 1.50x : Rehefa misy tours 5 misesy izay tsy mihoatra ny 1.50x, dia matetika miseho violet +7x ao anatin'ny tours 2 manaraka.<br><br>Ohatra : Raha tsy mihoatra ny 1.50x ny multiplicateur ao anatin'ny tours 5 misesy, dia afaka Mise ary maka x5, izay tombanana ho 80% ny fahafahana." },
+                    { t: "LESONA 8 : Garantie x8+", c: "Raha misy tours 5 eo anelanelan'ny 1.5x sy 3x (orbite mirindra), dia matetika mivoaka amin'ny orbite ny multiplicateur ka mahatratra +12x amin'ny tour faha-6.<br><br>Ohatra : Décimale .10 → .30 → .60 miakatra. Ny tour manaraka dia matetika mipoaka mihoatra ny 8x." },
+                    { t: "LESONA 9 : Garantie x5+", c: "Fiverenana avy amin'ny Gorodona : Raha misy tours 3 misesy manome 1.00x hatramin'ny 1.05x, dia matetika ny tour manaraka no mahatratra +5x.<br><br>Ohatra : 1.00x → 1.05x → 1.00x. Ity dia famantarana fa mety hisy gros multiplicateur hiseho tsy ho ela." }
+                ]
+            },
+            zone4: {
+                title: "ZONE 4 - PREMIUM",
+                items: [
+                    { t: "LESONA 1 – Garantie x10+", c: "Fitsipika: Raha efa 30 tours no lasa nefa tsy nisy multiplicateur 10x na mihoatra, dia ny tour faha-31 na faha-32 dia manao MISE amin'ny violet +10x. Mila mahay manisa tsara ireo cote mivoaka ao amin'ny historique.<br><br>Ohatra: Rehefa 30 multiplicateurs no nivoaka nefa tsy nisy 10x+, dia afaka Misez fort, satria araka ny antontan'isa dia tokony hivoaka ny +10x. Izany dia mba hifandanjan'ny filaharan'ny tours rehefa ela tsy nisy gros multiplicateur." },
+                    { t: "LESONA 2 – Garantie x10+", c: "Fitsipika: Raha misy violet 3 miakatra (2x → 4x → 7x), dia ny faha-4 dia manao MISE amin'ny +10x.<br><br>Ohatra: 2.1x → 3.5x → 6.8x = violets 3 miakatra. Ny tour manaraka dia manao MISE amin'ny +10x." },
+                    { t: "LESONA 3 – Garantie x10+", c: "Fitsipika: Fipoahana aorian'ny maina. Raha 15 tours na mihoatra no tsy nisy multiplicateur mihoatra ny 3x, dia ny gros manaraka dia manao MISE amin'ny 10x na mihoatra.<br><br>Ohatra: Violet amin'ny tour faha-2 sy faha-4. Ny violet manaraka dia eo anelanelan'ny tour faha-8 sy faha-10 miaraka amin'ny +8x farafahakeliny." },
+                    { t: "LESONA 4 – Garantie x12+", c: "Fitsipika: Raha misy résultats 5 misesy eo anelanelan'ny 1.5x sy 3x, dia ny manaraka dia manao MISE amin'ny +12x.<br><br>Ohatra: 2.1x → 1.8x → 2.5x → 2.3x → 2.8x." },
+                    { t: "LESONA 5 – Garantie x14+", c: "Fitsipika: Raha misy résultats 18 tsy nisy multiplicateur mihoatra ny 3x, dia ny tour faha-19 dia manao MISE amin'ny 14.5x." },
+                    { t: "LESONA 6 – Garantie x15+", c: "Fitsipika: Raha misy violet 3 midina tsikelikely, dia ny multiplicateur lehibe (+15x) dia manao MISE aorian'izany.<br><br>Ohatra: 5x → 4.2x → 3.1x = violets 3 midina. Ny tour manaraka dia manao MISE amin'ny +15x." },
+                    { t: "LESONA 7 – Garantie x20+", c: "Fitsipika: Raha misy andian-dalao manga misesy toy ny 1.3x → 1.5x → 1.1x → 1.4x → 1.2x → 1.0x (bleus 6 misesy), dia hisy rose mihoatra ny 20x ao anatin'ny 3 tours manaraka." },
+                    { t: "LESONA 8 – Multi Diamant", c: "Fitsipika: Raha misy multiplicateur ahitana isa miverimberina, toy ny 11x, 22x, 33x, 44x, dia misy gros multiplicateur hafa manao MISE ao anatin'ny 5 tours manaraka." }
+                ]
+            },
+            zoneC1: {
+                title: "ZONE C1 - TIMING STRATEGY",
+                items: [
+                    { t: "LESONA 1 : Ny Multiplicateur Lehibe", c: "Ny multiplicateur lehibe dia manao mise amin'ny minitra mizara 5.<br><br>Ohatra : :00, :05, :10, :15, :20, :25, :30, :35, :40, :45, :50, :55." },
+                    { t: "LESONA 2 : Fitsipiky ny Minitra Pair", c: "- Raha minitra pair (:02, :04, :06, :08...) no mise ary manga (<2) no mivoaka, dia ny tour manaraka dia manao mise violet.<br>- Amin'izany toe-javatra izany dia azo atao ny automatique x3." },
+                    { t: "LESONA 3 – TAC TIC DOU", c: "Fitsipika 1 : Jereo ny fotoana nivoahan'ny mini rose (x5, x6, x7 hatramin'ny x15), dia ampio 2 minitra sy 45 segondra. Amin'izay fotoana izay dia manao mise ny violet (x2, x3, x4) sy ny mini rose (x5, x6, x7).<br><br>Fitsipika 2 : Jereo ny fotoana nivoahan'ny rose (x5, x6, x7 hatramin'ny x15), dia ampio 4 minitra sy 45 segondra. Amin'izay dia afaka miditra maka violet (x2, x3, x4), mini rose (x5, x6, x7), ary mbola mety hivoaka koa ny gros rose na vert.<br><br>Fintina :<br>- Mini rose + 2 minitra sy 45 segondra = Mini rose.<br>- Mini rose + 4 minitra sy 45 segondra = Gros rose na Vert." },
+                    { t: "LESONA 4 : Fitsipiky ny Fahefan'ny Ora", c: "Ny multiplicateur 20x na mihoatra dia manao mise ao anatin'ny 5 minitra voalohany aorian'ny fiandohan'ny ora." },
+                    { t: "LESONA 5 : Fitsipiky ny Ampahaefatry ny Ora", c: "Ny multiplicateur lehibe dia manao mise ao anatin'ny 5 minitra aorian'ny isaky ny ampahaefatry ny ora.<br><br>Ohatra : 14:16 = 23x, 15:31 = 18x" }
+                ]
+            },
+            zoneC2: {
+                title: "ZONE C2 - JETX EXCLUSIVE",
+                items: [
+                    { t: "LESONA 1 : Réservoir Plein", c: "Raha 1.2 + 1.0 + 1.5 = 3.7 (latsaky ny 4.0) ny fitambaran'ny valiny 3 farany dia heverina fa feno ny réservoir ka mety hiseho ny +15x." },
+                    { t: "LESONA 2 : Sidina Mirindra JetX", c: "Raha misy valiny 4 misesy eo anelanelan'ny 2x sy 4x, dia faritra milamina izany ka Manao MISE amin'ny x3.<br><br>Ohatra: Isaky ny valiny 50 eo ho eo dia mety hiseho ara-statistika ny rose +20x. Araho tsara izany." },
+                    { t: "LESONA 3 : Effet Domino", c: "Raha misy multiplicateur 4 misesy midina dia heverina fa hiverina amin'ny +6x ny valiny faha-5.<br><br>Ohatra: Raha miseho misesy ny décimales .20 → .50 → .80 dia heverina fa hisy fiakarana avo kokoa amin'ny valiny manaraka, mety hahatratra +10x." },
+                    { t: "LESONA 4 : Fiaingana Tsy Vita", c: "Raha mivoaka the 1.00x hatramin'ny 1.05x, dia heverina fa hisy compensation +10x amin'ny tour manaraka.<br><br>Ohatra: Rehefa tonga amin'ny valiny faha-50 (multiple de 50) dia matetika no mivoaka multiplicateur mihoatra ny 5x. Miseza lehibe kokoa." },
+                    { t: "LESONA 5 : Nébuleuse Roa", c: "Raha misy violet roa mitovy misesy (ohatra: 4.50x sy 4.50x), dia heverina fa ny violet fahatelo dia mety hihoatra ny 10x.<br><br>Ohatra: Raha 14:04 (minitra mitovy isa) ary manga ny valiny, dia matetika violet no manaraka. Omano ny mise-nao." }
+                ]
+            },
+            zoneC3: {
+                title: "ZONE C3 - COSMOSX PATTERNS",
+                items: [
+                    { t: "LESONA 1 : Tour Fitaratra CosmosX", c: "Raha miverina ao anatin'ny tours 10 manaraka ny isa 2 farany amin'ny tour iray dia mety hisy violet hiseho.<br><br>Ohatra: Raha miverina ilay isa 2 farany tao anatin'ny tours 10 manaraka dia mety hitranga ny fiverenan'ny violet." },
+                    { t: "LESONA 2 : Fihodinana Planeta CosmosX", c: "Raha mifarana amin'ny '00' ny laharan'ny tour (ohatra: 1000100) dia heverina fa mety hivoaka multiplicateur mihoatra ny 4x.<br><br>Ohatra: Ny valiny faha-3, faha-6 ary faha-9 (multiples de 3) dia ahitana violet matetika kokoa, manodidina ny 25%." }
+                ]
+            },
+            zoneC4: {
+                title: "ZONE C4 - CODE COULEUR SY HISTORIQUE",
+                items: [
+                    { t: "CODE #1", c: "<strong>TOUR:</strong> 2,22 ; 1,67 ; 2,98 ; 1,55 ; 1,04 ; 20,33...<br><strong>Définition:</strong> Raha miseho indroa nisesy ny mpampitombo volomparasy...<br><strong>Consigne:</strong> Manaova filokana mandeha ho azy amin'ny x2.", h: "2.22, 1.67, 2.98, 1.55, 1.04, 20.33, 1.90, 7.09, 1.91, 1.97, 2.71, 1.26, 1.24, 2.17, 2.46, 3.21, 1.00, 2.71, 2.20, 10.27, 1.00, 2.66, 2.04, 1.12, 1.57, 1.38, 11.57, 1.89, 3.07, 1.87" },
+                    { t: "CODE #2", c: "<strong>Définition:</strong> Raha misy mini rose (x5 hatramin'ny x9) miverina indroa anatin'ny tour iray...<br><strong>Consigne:</strong> Matetika tsy miala alavitra eo no misy x20+.", h: "2.39, 1.28, 9.22, 1.55, 5.90, 8.16, 1.36, 8.23, 1.84, 1.53, 1.92, 3.39, 1.11, 2.72, 1.53, 1.76, 2.36, 2.54, 3.11, 1.12, 2.89, 1.53, 10.79, 3.47, 6.97, 1.44, 3.83, 2.28, 2.24, 7.54" },
+                    { t: "CODE #3", c: "<strong>Définition:</strong> Raha mbola tsy mihoatra ny 0,50 ny tarehimarika aorian'ny faingo...<br><strong>Consigne:</strong> Ilaina mihoatra ny 0,50 vao azo lazaina fa tsara.", h: "2.55, 1.54, 1.00, 1.00, 1.20, 1.11, 1.33, 1.19, 2.15, 4.23, 1.40, 1.35, 1.05, 1.31, 1.61, 5.68, 19.74, 1.10, 6.57, 1.18, 21.71, 2.37, 1.09, 3.47, 2.56, 1.03, 1.00, 1.03, 2.42, 1.92" },
+                    { t: "CODE #4", c: "<strong>Définition:</strong> Jereo hatrany ny tarehimarika aorian'ny faingo...<br><strong>Consigne:</strong> Ny fisehoan'ny x2,13 sy x3,31 dia mariky ny fitaratra.", h: "1.59, 1.00, 1.54, 4.11, 1.94, 2.46, 2.34, 1.31, 3.07, 2.20, 8.48, 1.58, 1.34, 1.00, 2.31, 1.09, 1.09, 1.17, 4.42, 1.18, 8.02, 43.00, 3.43, 2.19, 3.73, 32.79, 2.13, 3.31, 1.90, 1.94, 3.24" },
+                    { t: "CODE #5", c: "<strong>Définition:</strong> Mpampitombo mavokely kely miverina indroa nisesy...<br><strong>Consigne:</strong> Raha mahita x3 in-telo nisesy, hisy x5+ amin'ny famaranana.", h: "1.56, 2.12, 3.40, 4.49, 18.37, 2.22, 8.82, 3.23, 3.99, 3.15, 4.78, 2.47, 1.68, 9.89, 6.93, 3.34, 1.70, 2.12, 1.00, 2.23, 1.38, 102.67, 1.50, 2.86, 2.04, 7.88, 6.42, 1.12, 5.89, 2.41" },
+                    { t: "CODE #6", c: "<strong>Définition:</strong> Aza miditra raha tsy mahita loko volomparasy...<br><strong>Consigne:</strong> Mety hahatratra hatrany amin'ny roa ambin'ny folo ny manga.", h: "128.74, 1.51, 1.00, 1.52, 1.41, 1.51, 1.11, 1.08, 1.25, 1.06, 1.53, 1.21, 1.27, 1.77, 1.89, 1.43, 4.97, 3.45, 3.11, 2.36, 1.34, 1.38, 47.40, 3.05, 1.35, 1.70, 1.10, 6.66, 5.70, 1.27, 1.23" },
+                    { t: "CODE #7", c: "<strong>Définition:</strong> Ny fisehoan'ny 1,87 sy 1,60 dia famantarana ratsy.<br><strong>Consigne:</strong> Raha tsy misy mini rose miverina dia aza miditra.", h: "4.99, 3.74, 1.44, 2.92, 1.18, 1.44, 1.76, 1.15, 1.30, 1.70, 1.26, 5.29, 2.50, 1.81, 1.03, 1.21, 4.75, 1.45, 1.16, 3.78, 1.33, 7.23, 1.62, 1.87, 1.53, 1.87, 1.60, 2.38, 3.23, 2.81, 1.00" },
+                    { t: "CODE #8", c: "<strong>Définition:</strong> Aorian'ny maitso lehibe (>x100), miasà aina 7 ka hatramin'ny 10 minitra.<br><strong>Consigne:</strong> Paikady ho an'izay manana renivola ampy hiadiana.", h: "1.20, 4.57, 1.52, 1.03, 1.03, 2.26, 1.33, 1.04, 1.37, 1.93, 1.21, 1.79, 10.09, 9.90, 13.61, 1.66, 2.50, 1.32, 2.12, 1.83, 2.08, 2.28, 234.02, 1.09, 4.73, 1.14, 5.87, 4.47, 3.68, 8.26" },
+                    { t: "CODE #9", c: "<strong>Définition:</strong> Manga telo tsy mihoatra ny 0,50 ny faingo dia ratsy ny lalao.<br><strong>Consigne:</strong> Miandrasa mpampitombo volomparasy vao miditra.", h: "5.81, 1.30, 1.02, 2.31, 1.04, 1.17, 4.57, 1.00, 2.55, 1.52, 1.08, 1.00, 1.10, 10.88, 1.01, 1.09, 5.18, 1.09, 1.74, 6.93, 2.23, 1.49, 1.41, 1.36, 7.32, 5.59, 1.28, 1.84, 1.16, 2.80" },
+                    { t: "CODE #10", c: "<strong>Définition:</strong> 1,00 eo anelanelan'ny mpampitombo mavokely...<br><strong>Consigne:</strong> Tsy voatery ho ratsy ny 1,00 fa mety ho hafatra avy amin'ny milina.", h: "3.44, 3.02, 3.26, 1.13, 1.88, 20.27, 2.00, 2.43, 6.47, 1.00, 9.50, 1.54, 1.44, 2.69, 7.33, 3.06, 1.91, 1.34, 1.31, 1.00, 1.05, 2.20, 4.34, 2.36, 1.17, 2.56, 1.12, 1.26, 1.18, 2.96, 1.00" },
+                    { t: "CODE #11", c: "<strong>Définition:</strong> Raha miverina in-telo nisesy ny x2, famantarana ratsy izany.<br><strong>Consigne:</strong> Raha x3 in-telo kosa, famantarana tsara indrindra.", h: "3.64, 3.97, 3.25, 2.56, 1.25, 1.02, 1.16, 2.66, 6.86, 1.61, 1.53, 2.09, 1.29, 1.67, 1.83, 1.49, 3.58, 1.08, 1.06, 1.59, 2.70, 2.50, 2.25, 1.00, 1.98, 4.91, 4.96, 1.02, 1.36, 1.89, 4.18, 1.04, 2.17" },
+                    { t: "CODE #12", c: "<strong>Définition:</strong> Diniho ny faingo ho fampidirana mialoha...<br><strong>Consigne:</strong> Raha misy rafale ao anatin'ny lalao, midira mialoha.", h: "1.00, 2.51, 1.13, 2.94, 2.11, 6.39, 1.13, 1.10, 1.08, 1.40, 2.26, 3.97, 1.00, 2.45, 1.57, 2.64, 1.06, 2.01, 3.62, 1.52, 1.45, 1.19, 3.13, 14.52, 7.78, 2.87, 1.88, 4.90, 1.00, 1.77, 1.74, 4.91, 1.39" },
+                    { t: "CODE #29", c: "<strong>Définition:</strong> Gros multiplicateur mifarana amin'ny .10, .20, .30, .40...<br><strong>Consigne:</strong> Aorian'io dia miala lalao iray vao miditra indray.", h: "3.52, 4.35, 3.26, 1.12, 1.67, 1.62, 18.27, 16.53, 1.30, 2.35, 2.04, 1.97, 2.90, 3.50, 1.37, 10.19, 4.09, 1.68, 1.22, 4.53, 1.28, 1.30, 2.23, 5.61, 273.60, 2.06, 2.17, 1.00, 1.22, 11.41" }
+                ]
+            }
+        };
+
+        // LESSON RENDERING PARSER
+        function openLessonPage(zoneKey) {
+            let data = LessonsDatabase[zoneKey];
+            if(!data) return;
+
+            let container = document.getElementById('lesson-page-container');
+            
+            let html = `
+                <div class="lesson-header">
+                    <h2 style="font-size:1.3rem; font-weight:800; color:#ffd700;">${data.title}</h2>
+                    <div class="white-icon" onclick="closeLessonPage()" style="background:#ff3333; cursor:pointer;">X HIDIHY</div>
+                </div>
+                <input type="text" id="lesson-search" class="search-bar" placeholder="Mitadiava lesona..." oninput="filterLessons()">
+                <div id="lessons-list-wrapper">
+            `;
+
+            data.items.forEach((item, index) => {
+                html += `
+                    <div class="collapsible-card">
+                        <div class="collapsible-header" onclick="toggleCardBody(this)">
+                            <span>📘 ${item.t}</span>
+                            <span style="font-size:0.8rem;">▼</span>
+                        </div>
+                        <div class="collapsible-body">
+                            <p>${item.c}</p>
+                `;
+                
+                // If it contains history array data block
+                if(item.h) {
+                    html += `<div class="history-box"><strong>Historique des Tours:</strong><br>`;
+                    let arr = item.h.split(', ');
+                    arr.forEach(val => {
+                        let fl = parseFloat(val);
+                        let cls = "val-manga";
+                        if(fl >= 2.0 && fl < 5.0) cls = "val-violet";
+                        if(fl >= 5.0 && fl < 50.0) cls = "val-rose";
+                        if(fl >= 50.0) cls = "val-vert";
+                        html += `<span class="${cls}">${val}</span> &nbsp; `;
+                    });
+                    html += `</div>`;
+                }
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                </div>
+                <button class="btn-premium" style="margin-top:20px; background:#4B0082;">MODE AUTOMATIQUE / PREDICTOR</button>
+                <div class="btn-bottom-back" onclick="closeLessonPage()">MIVERINA</div>
+            `;
+
+            container.innerHTML = html;
+            container.style.display = "flex";
+        }
+
+        function closeLessonPage() {
+            document.getElementById('lesson-page-container').style.display = "none";
+            // Check Admin 2004 security status condition
+            if(adminTimer30s === "PERMANENT_UNTIL_BACK") {
+                adminTimer30s = null;
+                document.getElementById('zone-a-grid-wrapper').classList.remove('expanded');
+                updateSessionTimers();
+            }
+        }
+
+        function toggleCardBody(headerEl) {
+            let body = headerEl.nextElementSibling;
+            let arrow = headerEl.querySelector('span:last-child');
+            if(body.style.display === "block") {
+                body.style.display = "none";
+                arrow.innerText = "▼";
+            } else {
+                body.style.display = "block";
+                arrow.innerText = "▲";
+            }
+        }
+
+        function filterLessons() {
+            let query = document.getElementById('lesson-search').value.toLowerCase();
+            let cards = document.querySelectorAll('.collapsible-card');
+            cards.forEach(card => {
+                let txt = card.innerText.toLowerCase();
+                card.style.display = txt.includes(query) ? "block" : "none";
+            });
+        }
+
+        // UTILITIES
+        function playSound(id) {
+            try { document.getElementById(id).play(); } catch(e) {}
+        }
+    </script>
+</body>
+</html>
